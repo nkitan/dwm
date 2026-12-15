@@ -3,8 +3,14 @@
 /* include lib for hardware keys */
 #include <X11/XF86keysym.h>
 
-/* include lib for Colors */
+/* include lib for Colors: prefer the pywal-generated header when it
+ * exists; otherwise fall back to the copy shipped in this repo so a
+ * fresh clone builds anywhere. */
+#if __has_include("/home/notroot/.cache/wal/colors-wal-dwm.h")
 #include "/home/notroot/.cache/wal/colors-wal-dwm.h"
+#else
+#include "colors-wal-dwm.h"
+#endif
 
 /* include movestack */
 #include "movestack.c"

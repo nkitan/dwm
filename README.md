@@ -2,9 +2,9 @@
 
 dwm is an extremely fast, small, and dynamic window manager for X. This is
 a personal build (version 6.2) with pywal-generated colours included from
-`~/.cache/wal/colors-wal-dwm.h` (see the `#include` at the top of
-`config.h` — adjust that absolute path for your user) and a Nerd Font setup
-in `config.h`.
+`~/.cache/wal/colors-wal-dwm.h` when that file exists (see the `#include`
+guard at the top of `config.h`), falling back to the shipped
+`colors-wal-dwm.h`, and a Nerd Font setup in `config.h`.
 
 ## Features
 
@@ -27,9 +27,12 @@ cd dwm
 make clean install   # (as root/sudo if installing into /usr/local)
 ```
 
-> Note: the shipped `config.h` includes
-> `/home/notroot/.cache/wal/colors-wal-dwm.h`. If that file does not exist
-> on your machine, edit that include (or run pywal first) before building.
+> Note: `config.h` includes the author's pywal header
+> (`/home/notroot/.cache/wal/colors-wal-dwm.h`) only when it exists (via
+> `__has_include`); otherwise it falls back to the shipped
+> `colors-wal-dwm.h`, so a fresh clone builds as-is. To use your own pywal
+> colours, run pywal (which writes that path — adjust it to your home dir)
+> or edit the fallback header.
 
 ## Usage
 
@@ -70,6 +73,7 @@ util.c                # Utilities
 movestack.c           # movestack patch, included from config.h
 transient.c           # Standalone transient-window helper (cc transient.c -o transient -lX11)
 config.h              # Personal configuration (generated from config.def.h)
+colors-wal-dwm.h      # Fallback colours when the pywal header is absent
 config.mk             # Build paths/flags
 Makefile              # make / make install / make clean / make dist
 README                # Upstream build/configuration notes
